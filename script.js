@@ -1,7 +1,10 @@
 
 // Smooth scrolling for navigation links
+
 document.querySelectorAll('a[href^="#"]').forEach(link => {
+
     link.addEventListener("click", function (event) {
+
         const targetId = this.getAttribute("href");
         const target = document.querySelector(targetId);
 
@@ -13,13 +16,16 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
                 block: "start"
             });
         }
+
     });
+
 });
 
-// Automatically update footer year
-const footerText = document.querySelector("footer p");
 
-if (footerText) {
-    footerText.textContent =
-        `© ${new Date().getFullYear()} Anmol Nayan Supriya. All rights reserved.`;
+// Automatically update footer year
+
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
 }
